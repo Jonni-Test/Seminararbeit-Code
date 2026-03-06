@@ -77,7 +77,9 @@ class DartsGame:
         print(f"Ziel: {rec['label']}")
         print(f"Position: ({rec['x']:.1f}, {rec['y']:.1f}) mm vom Zentrum")
         print(f"Radiale Distanz: {rec['distance']:.1f} mm")
-        print(f"Erwartete weitere Turns: {rec['expected_turns']:.2f}")
+        exp = rec['expected_turns']
+        exp_str = "N/A (Greedy-Modus)" if exp == float('inf') else f"{exp:.2f}"
+        print(f"Erwartete weitere Turns: {exp_str}")
         print("="*60)
 
     def parse_user_input(self, user_input):

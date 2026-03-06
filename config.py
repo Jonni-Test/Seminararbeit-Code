@@ -21,7 +21,7 @@ STARTING_SCORE = 501
 
 # Anzahl Simulationen pro Aim Point.
 # Höher = genauere Wahrscheinlichkeiten, aber längere Setup-Dauer.
-# 10_000 ist ein guter Kompromiss für Demo-Zwecke (~2-3 Min. pro Sigma).
+# 100_000 liefert stabile Wahrscheinlichkeiten (~2-3 Min. pro Sigma).
 N_SIMULATIONS = 100_000
 
 # ---------------------------------------------------------------------------
@@ -33,7 +33,7 @@ N_SIMULATIONS = 100_000
 MDP_MAX_SCORE = 250
 
 # Maximale Anzahl Value-Iteration-Durchläufe.
-# 8 liefert gute Ergebnisse; mehr Iterationen verbessern die Policy kaum noch.
+# 50 liefert gute Ergebnisse; mehr Iterationen verbessern die Policy kaum noch.
 MAX_ITERATIONS = 50
 
 # Konvergenzschwelle: Iteration stoppt früher, wenn alle Wert-Änderungen

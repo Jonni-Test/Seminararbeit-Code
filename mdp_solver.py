@@ -269,17 +269,19 @@ class DartsMDP:
             # Nächster State bei Double
             if prob_score_and_double > 0:
                 next_state_double = self.get_next_state(state, score, was_double=True)
-                
+
                 # Cost = V(next_state) + additional_turn_cost
-                additional_cost = 1 if next_state_double.t == 1 else 0
+                # St > 0 ausschließen: Terminal-State (St=0) kostet keinen weiteren Turn
+                additional_cost = 1 if next_state_double.t == 1 and next_state_double.St > 0 else 0
                 expected_cost += prob_score_and_double * (self.V.get(next_state_double, 100.0) + additional_cost)
-            
+
             # Nächster State bei Non-Double
             if prob_score_and_not_double > 0:
                 next_state_no_double = self.get_next_state(state, score, was_double=False)
-                
+
                 # Cost = V(next_state) + additional_turn_cost
-                additional_cost = 1 if next_state_no_double.t == 1 else 0
+                # St > 0 ausschließen: Terminal-State (St=0) kostet keinen weiteren Turn
+                additional_cost = 1 if next_state_no_double.t == 1 and next_state_no_double.St > 0 else 0
                 expected_cost += prob_score_and_not_double * (self.V.get(next_state_no_double, 100.0) + additional_cost)
         
         return expected_cost
