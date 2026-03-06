@@ -1,0 +1,9 @@
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Darts Cache-Dateien (werden lokal generiert)
+cache/
+*.pkl
